@@ -1,5 +1,5 @@
 # Installation
-To install and run `ontoFAST` efficintly you need to have [RStudio](https://www.rstudio.com/) software and [devtools](https://cran.r-project.org/web/packages/devtools/index.html) package installed. As soon as `RStudio` is installed, the `devtools` can be intalled by executing the follwoing code from within `RStudio`.
+To install and run `ontoFAST` efficiently you need to have [RStudio](https://www.rstudio.com/) software and [devtools](https://cran.r-project.org/web/packages/devtools/index.html) package installed. As soon as `RStudio` is installed, the `devtools` can be intalled by executing the follwoing code from within `RStudio`.
 ```{r}
 # !!! uncomment to run
 # install.packages("devtools")
