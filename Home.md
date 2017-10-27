@@ -1,15 +1,5 @@
----
-title: "ontoFAST: manual"
-author: "Sergei Tarasov"
-date: "`r Sys.Date()`"
-output:  rmarkdown::pdf_document #html_vignette
-#html_vignette
-vignette: >
-  %\VignetteIndexEntry{Vignette Title}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
-always_allow_html: yes
----
+# ontoFAST: Manual
+
 
 # Installation
 To install and run `ontoFAST` efficiently you need to have [R](https://www.r-project.org/), [RStudio](https://www.rstudio.com/), and [devtools](https://cran.r-project.org/web/packages/devtools/index.html) package installed. As soon as `R` and `RStudio` are installed, you can install `devtools` by executing the follwoing code from within `RStudio`.
