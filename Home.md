@@ -1,5 +1,15 @@
 # ontoFAST: Manual
 
+### Table of Contents
+
+  - [Installation](#installation)
+  - [The workflow](#the-workflow)
+  - [Working with ontoFAST](#working-with-ontofast)
+  - [Step 1 and 2: reading in data](##step-1-and-2:-reading-in-data)
+  - [Step 3: running ontoFAST interactively](##Step 3: running ontoFAST interactively)
+  - [Step 4: visualize and query annotations](##Step 4: visualize and query annotations)
+  - [Step 5: save your data](##Step 5: save your data)
+
 
 # Installation
 To install and run `ontoFAST` efficiently you need to have [R](https://www.r-project.org/), [RStudio](https://www.rstudio.com/), and [devtools](https://cran.r-project.org/web/packages/devtools/index.html) package installed. As soon as `R` and `RStudio` are installed, you can install `devtools` by executing the following code from within `RStudio`.
