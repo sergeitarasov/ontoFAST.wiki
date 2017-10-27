@@ -124,7 +124,8 @@ Now we can run ontoFAST interactively by executing the line below. It may take a
 ```
 By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`.
 
-Here is a quick guide to the interactive mode of the `ontoFAST`.
+*Here is a quick guide to the interactive mode of the `ontoFAST`.*
+![ontofast interactive](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.jpg)
 
 
 ## Step 4: visualize and query annotations
@@ -155,10 +156,11 @@ The input for sunburst plot can be created using `paths_sunburst` function.  You
 tb<-paths_sunburst(ontology_partof, annotations = ontology_partof$annot_characters, 
                    exclude.terms = exlude_terms, sep = "-")
 ```
-The data are now ready for visualization. Use `sunburst` function form sunburstR to visualize them. The visualization is interactive - check it out by placing mouse over.
+The data are now ready for visualization. Use `sunburst` function form sunburstR to visualize them. The visualization in R or a browser is interactive - check it out by placing mouse over.
 ```{r, include=FALSE}
 sunburst(tb)
 ```
+*The sunburst plot of HAO terms and morphological characters*
 ![sunburst plot](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/Sunburst_plot.png)
 
 ### Cytoscape.
