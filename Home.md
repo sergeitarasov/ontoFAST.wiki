@@ -149,6 +149,7 @@ The data are now ready for visualization. Use `sunburst` function form sunburstR
 ```{r, include=FALSE}
 sunburst(tb)
 ```
+[sunburst plot](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/HAO_annot_partof.html)
 
 ### Cytoscape.
 Yo may consider using [Cytoscape](http://www.cytoscape.org/?gclid=Cj0KCQjwprbPBRCHARIsAF_7gDYZQVw7nJyt7jJNkQJZtr9AoMCkzPlWF_X5OMrqtPAA4P-yT4m69l0aAiBTEALw_wcB) to get insight into the complex network of ontology terms and characters. To do it, export the annotations into Cytoscape format using `export_cytoscape` function and save the exported object as a csv file.
