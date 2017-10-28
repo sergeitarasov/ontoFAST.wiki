@@ -35,13 +35,14 @@ The workflow of `ontoFAST` consists of the following steps:
 
 1. Read in required ontology and character statements:
     + Ontology can be in `.obo` file format or any R file format (e.g., `.rmd`, `rda`). The ontology `.obo` files can be downloaded from [BioPortal](https://bioportal.bioontology.org/ontologies) or other repositories.
-    + So far, `ontoFAST` is designed to annotate character statements only (not character states). Character statements must be in the table file format, The tables can imported in `R` as `.csv` files. If you have your character matrix in `nexus` or `tnt` format open it in `Mesquite` and copy character statements to e.g., `Excel` spreadsheet, then save the spreadsheet as a `.csv` file. The example of the table file format for character statements (including "states" is optional):
+    + Character statements must be in a table file format. The tables can imported in `R` as `.csv` files. If you have your character matrix in `nexus` or `tnt` format open it in `Mesquite` and copy character statements to e.g., `Excel` spreadsheet, then save the spreadsheet as a `.csv` file. The example of the table file format for character statements is below. So far, `ontoFAST` is designed to annotate character statements only (not character states), therefore including "states" is optional:
     
-```{r, echo=FALSE}
-library(knitr)
-  char_et_states<-read.csv(system.file("data_onto", "Sharkey_2011.csv", package = "ontoFAST"), header=T,  stringsAsFactors = F, na.strings = "")
-kable(head(char_et_states[1:3,1:3]), row.names = T,  format = "markdown")
-```
+    |   |CHARACTER_STATEMENTS               |STATE_1 |STATE_2                       |
+    |:--|:----------------------------------|:-------|:-----------------------------|
+    |1  |Ocellar corona                     |absent  |present                       |
+    |2  |Supraantennal groove or depression |absent  |present, accommodating scapes |
+    |3  |Notch on medial margin of eye      |absent  |present                       |
+
 2. Run automatic annotation of characters with ontology terms using `ontoFAST` functions. This step is optional and can be skipped if not required.
 3. Run `ontoFAST` interactively to make *de novo* character annotations, post-process automatic annotations or edit previous annotations. The interactive mode visualizes the ontology as a network thus providing a convenient way to navigate through it.
 4. As soon as annotations are done you can:
