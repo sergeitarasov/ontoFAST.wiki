@@ -47,8 +47,7 @@ kable(head(char_et_states[1:3,1:3]), row.names = T,  format = "markdown")
 5. Save your results.
 
 
-# Working with ontoFAST
-## Step 1 and 2: reading in data
+# Step 1 and 2: reading and processing data
 
 First, we need to read in the required ontology and character statements. This can be done either **(a)** using in-built functions to process ontology and characters or **(b)** manually creating an ontology object. The latter can be useful if a finer tuning of information stored in ontology is needed. 
 
@@ -111,7 +110,7 @@ hao_obo$auto_annot_characters<-annot_all_chars(hao_obo, use.synonyms=TRUE, min_s
 ```
 The manula processing is done, proceed to the interactive vizualization (**Step 3**).
 
-## Step 3: running ontoFAST interactively
+# Step 3: running ontoFAST interactively
 To run `ontoFAST` interactively, we have to create a global `shiny_in` object that will keep track on the annotations and associated data. To create `shiny_in` object use `make_shiny_in` function, and the global assignment operator `<<-`.
 
 ```{r}
@@ -128,7 +127,7 @@ By default `ontoFAST` displays all the characters in the data set. Using argumen
 ![ontofast interactive](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.jpg)
 
 
-## Step 4: visualize and query annotations
+# Step 4: visualize and query annotations
 Having you characters annotated with ontology terms you can proceed to the next step - visualizing and querying your annotations.
 
 ### Sunburst plots
@@ -195,7 +194,7 @@ get_descendants_chars(ontology, annotations = ontology$annot_characters, terms="
 ```
 
 
-## Step 5: save your data
+# Step 5: save your data
 The convenient way to save all data is to save the ontology object using native R format `.Rdata`. For example, if you did manual and automatic annotations you can save shiny_in object in `.Rdata`. The `Rdata` format will save all information stored in shiny_in.
 ```{r}
 save(shiny_in, file="shiny_in.Rdata")
