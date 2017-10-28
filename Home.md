@@ -129,10 +129,7 @@ By default `ontoFAST` displays all the characters in the data set. Using argumen
 *Here is a quick guide to the interactive mode of the ontoFAST.*
 
 ![minipic](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.jpg)
-img[alt="minipic"] { 
-  max-width:  20px; 
-  display: block;
-}
+{:.some-css-class style="width: 200px"}
 
 # Step 4: visualize and query annotations
 Having you characters annotated with ontology terms you can proceed to the next step - visualizing and querying your annotations.
