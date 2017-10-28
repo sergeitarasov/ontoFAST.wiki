@@ -34,7 +34,7 @@ Now, the package `ontoFAST` can be directly installed from the [ontoFAST reposit
 The workflow of `ontoFAST` consists of the following steps:
 
 1. Read in required ontology and character statements:
-    + Ontology can be in `.obo` file format or any R file format (e.g., `.rmd`, `rda`). The ontology `.obo` files can be downloaded from [BioPortal](https://bioportal.bioontology.org/ontologies) or other repositories.
+    + Ontology has to be the `.obo` file format or any R file format (e.g., `.rmd`, `rda`). The ontology `.obo` files can be downloaded from [BioPortal](https://bioportal.bioontology.org/ontologies) or other repositories.
     + Character statements must be in a table file format. The tables can imported in `R` as `.csv` files. If you have your character matrix in `nexus` or `tnt` format open it in `Mesquite` and copy character statements to e.g., `Excel` spreadsheet, then save the spreadsheet as a `.csv` file. The example of the table file format for character statements is below. So far, `ontoFAST` is designed to annotate character statements only (not character states), therefore including "states" is optional:
     
     |   |CHARACTER_STATEMENTS               |STATE_1 |STATE_2                       |
@@ -46,7 +46,7 @@ The workflow of `ontoFAST` consists of the following steps:
 2. Run automatic annotation of characters with ontology terms using `ontoFAST` functions. This step is optional and can be skipped if not required.
 3. Run `ontoFAST` interactively to make *de novo* character annotations, post-process automatic annotations or edit previous annotations. The interactive mode visualizes the ontology as a network thus providing a convenient way to navigate through it.
 4. As soon as annotations are done you can:
-    + visualize annotations using the [sunburst plots](https://bl.ocks.org/kerryrodden/7090426) or export them to [Cytoscape](http://www.cytoscape.org/?gclid=Cj0KCQjwprbPBRCHARIsAF_7gDYZQVw7nJyt7jJNkQJZtr9AoMCkzPlWF_X5OMrqtPAA4P-yT4m69l0aAiBTEALw_wcB) to visualize the network structure.
+    + visualize annotations using the [sunburst plots](https://bl.ocks.org/kerryrodden/7090426) to demonstrate hierarchical relationships or [Cytoscape](http://www.cytoscape.org/?gclid=Cj0KCQjwprbPBRCHARIsAF_7gDYZQVw7nJyt7jJNkQJZtr9AoMCkzPlWF_X5OMrqtPAA4P-yT4m69l0aAiBTEALw_wcB) to see the network structure.
     + query annotations using the in-built `ontoFAST` functions.
 5. Save your results.
 
@@ -112,7 +112,7 @@ Now, we can run the automatic annotation.
 ```{r}
 hao_obo$auto_annot_characters<-annot_all_chars(hao_obo, use.synonyms=TRUE, min_set=TRUE)
 ```
-The manula processing is done, proceed to the interactive vizualization (**Step 3**).
+The manual processing is done, proceed to the next **Step 3** for interactive visualization.
 
 # Step 3: running ontoFAST interactively
 To run `ontoFAST` interactively, we have to create a global `shiny_in` object that will keep track on the annotations and associated data. To create `shiny_in` object use `make_shiny_in` function, and the global assignment operator `<<-`.
@@ -144,8 +144,8 @@ To do this in R, you need to have [sunburstR](https://github.com/timelyportfolio
  library("sunburstR")
 ```
 
-To have an interpretable and clear visualization, I suggest using either part_of or is_a relationships as they have a tree-like hierarchy. Using both relationships simultaneously can be messy.
-Let's read in HAO ontology and propagate only part_of relationships. The ID for the part_of relationships in HAO is `"BFO:0000050"`. To use is_a relationships, change the argument `propagate_relationships` to `"is_a"`.
+To have an interpretable and clear visualization, I suggest using either `part_of` or `is_a` relationships as they have a tree-like hierarchy. Using both relationships simultaneously can be messy.
+Let's read in HAO ontology and propagate only `part_of` relationships. The ID for the `part_of` relationships in HAO is `"BFO:0000050"`. To use `is_a` relationships, change the argument `propagate_relationships` to `"is_a"`.
 ```{r}
 ontology_partof=get_OBO(system.file("data_onto", "HAO.obo", package = "ontoFAST"),
               extract_tags="everything", propagate_relationships = c("BFO:0000050"))
@@ -160,7 +160,7 @@ The input for sunburst plot can be created using `paths_sunburst` function.  You
 tb<-paths_sunburst(ontology_partof, annotations = ontology_partof$annot_characters, 
                    exclude.terms = exlude_terms, sep = "-")
 ```
-The data are now ready for visualization. Use `sunburst` function form sunburstR to visualize them. The visualization in R or a browser is interactive - check it out by placing mouse over.
+The data are now ready for visualization. Use `sunburst` function form `sunburstR` to visualize them. The visualization in R or a browser is interactive - check it out by placing mouse over.
 ```{r, include=FALSE}
 sunburst(tb)
 ```
@@ -200,7 +200,7 @@ get_descendants_chars(ontology, annotations = ontology$annot_characters, terms="
 
 
 # Step 5: save your data
-The convenient way to save all data is to save the ontology object using native R format `.Rdata`. For example, if you did manual and automatic annotations you can save shiny_in object in `.Rdata`. The `Rdata` format will save all information stored in shiny_in.
+The convenient way to save all data is to save the ontology object using native R format `.Rdata`. For example, if you did manual and automatic annotations you can save `shiny_in` object in `.Rdata`. The `Rdata` format will save all information stored in `shiny_in`.
 ```{r}
 save(shiny_in, file="shiny_in.Rdata")
 # to load file in R
