@@ -127,8 +127,8 @@ Now we can run ontoFAST interactively by executing the line below. It may take a
 By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`.
 
 *Here is a quick guide to the interactive mode of the ontoFAST.*
-![ontofast interactive](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.jpg | width=50)
 
+![ontofast interactive](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.jpg)
 
 # Step 4: visualize and query annotations
 Having you characters annotated with ontology terms you can proceed to the next step - visualizing and querying your annotations.
