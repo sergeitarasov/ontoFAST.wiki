@@ -4,11 +4,14 @@
 
   - [Installation](#installation)
   - [The workflow](#the-workflow)
-  - [Working with ontoFAST](#working-with-ontofast)
-  - [Step 1 and 2: reading in data](##step-1-and-2:-reading-in-data)
-  - [Step 3: running ontoFAST interactively](##Step 3: running ontoFAST interactively)
-  - [Step 4: visualize and query annotations](##Step 4: visualize and query annotations)
-  - [Step 5: save your data](##Step 5: save your data)
+  - [Step 1 and 2: reading and processing data](#step-1-and-2-reading-and-processing-data)
+    - [(a) Quick way to process data](#a-quick-way-to-process-data)
+    - [(b) Manual way to process data](#b-manual-way-to-process-data)
+  - [Step 3: running ontoFAST interactively](#step-3-running-ontofast-interactively)
+  - [Step 4: visualize and query annotations](#step-4-visualize-and-query-annotations)
+    - [Sunburst plots](#sunburst-plots)
+    - [Cytoscape](#cytoscape)
+  - [Step 5: save your data](#step-5-save-your-data)
 
 
 # Installation
