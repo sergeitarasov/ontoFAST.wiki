@@ -91,21 +91,21 @@ hao_obo<-onto_process(hao_obo, Sharkey_characters[,1], do.annot = TRUE)
 The automatic processing of data is done. Now, you can proceed to the interactive editing of your data. See the **Step 3**.
 
 
-### (b) Manual way to process data
-Manual processing assumes that all elements of ontology object are created manually. See the structure of ontology object here.
+### (b) Manual and slow processing of data
+Manual processing assumes that all elements of ontology object are created manually.
 
 First, let's read ontology and characters
 ```{r}
 hao_obo<-HAO
 Sharkey_characters<-Sharkey_2011
 ```
-Let's create IDs which will be used to call the characters. All data have to be placed in ontology object (here `hao_obo`).
+Let's create IDs which will be used to call the characters. All data have to be placed in the ontology object (here `hao_obo`).
 ```{r}
 id_characters<-paste("CHAR:",c(1:392), sep="")
 hao_obo$id_characters<-id_characters
 
 ```
-Now, let's add character statements to `hao_obo` and associate them with IDs.
+Now, let's add character statements to `hao_obo` and associate them with the IDs.
 ```{r}
 name_characters<-Sharkey_characters[,1]
 names(name_characters)<-id_characters
@@ -119,20 +119,24 @@ Now, we can run the automatic annotation.
 ```{r}
 hao_obo$auto_annot_characters<-annot_all_chars(hao_obo, use.synonyms=TRUE, min_set=TRUE)
 ```
-The manual processing is done, proceed to the next **Step 3** for interactive visualization.
+The manual processing is done, proceed to the **Step 3** for running the interactive session.
 
-# Step 3: running ontoFAST interactively
-To run `ontoFAST` interactively, we have to create a global `shiny_in` object that will keep track on the annotations and associated data. To create `shiny_in` object use `make_shiny_in` function, and the global assignment operator `<<-`.
+
+
+# Step 3: Running ontoFAST Interactively
+
+First, we to create a new environment to store a variable that will serve as an input and output for the interactive mode; the new environment should be called `ontofast` (other names will not work), it enables global usage of the input variable for the functions operating during the interactive session. `ontoFAST` will not be working correctly without creating this new environment; it is recommended to set the empty enviroment as a parent for the created environment (see [here](http://adv-r.had.co.nz/Environments.html)).  Next,  use the function `make_shiny_in()` to create an object in the `ontofast` environment, let's call it `shiny_in`. Note, the name of this variable is taken as an argument `shiny_in="shiny_in"` by the function `runOntoFast()`to launch the interactive session. Executing the `runOntoFast()` line strat the interactive session. It may take a few seconds until all characters are loaded. All changes made during the interactive session are immediately saved in `ontofast$shiny_in` object.
+
 
 ```{r}
-shiny_in<<-make_shiny_in(hao_obo)
+ontofast <- new.env(parent = emptyenv())
+ontofast$shiny_in <- make_shiny_in(hao_obo)
+runOntoFast(is_a = c("is_a"), part_of = c("BFO:0000050"), shiny_in="shiny_in", file2save = "OntoFAST_shiny_in.RData")
 ```
-Now we can run ontoFAST interactively by executing the line below. It may take a few seconds until all characters are loaded. The function `runOntoFast()` automatically takes in `shiny_in` object to display annotations and ontology. All changes made during the interactive session are immediately saved in `shiny_in`.
-```{r}
-# !!! uncomment to run
-# runOntoFast()
-```
-By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`.
+
+By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`. Use "Save file" button of the interactive interface (top right corner) to save data during the session.
+
+
 
 *Here is a quick guide to the interactive mode of the ontoFAST.*
 
