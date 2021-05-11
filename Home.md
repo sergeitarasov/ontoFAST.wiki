@@ -61,33 +61,32 @@ The workflow of `ontoFAST` consists of the following steps:
 
 # Step 1 and 2: reading and processing data
 
-First, we need to read in the required ontology and character statements. This can be done either **(a)** using in-built functions to process ontology and characters or **(b)** manually creating an ontology object. The latter can be useful if a finer tuning of information stored in ontology is needed. 
+First, we need to read in the required ontology and character statements. This can be done either **(a)** quickly with the in-built functions to process ontology and characters or **(b)** manually and slowly by creating the required ontology object. The latter can be useful if a finer tuning of information stored in ontology is needed. 
 
-### (a) Quick way to process data
+### (a) Quick processing of data
 Let's first read in ontology. In this example, I use Hymenoptera anatomy ontology that is available as embedded data set (`HAO`):
 ```{r}
+data(HAO)
 hao_obo<-HAO
 ```
 Alternatively ontology can be parsed directly from `.obo` file using `get_OBO` function from `ontologyIndex` package.
 ```{r}
-hao_obo=get_OBO(system.file("data_onto", "HAO.obo", package = "ontoFAST"),
-       extract_tags="everything", propagate_relationships = c("BFO:0000050", "is_a"))
+hao_obo<-get_OBO(system.file("data_onto", "HAO.obo", package = "ontoFAST"),extract_tags="everything", propagate_relationships = c("BFO:0000050", "is_a"))
 
 ```
 The ontology object (i.e., `hao_obo`) is a list with numerous subsists that contain information of ontology terms and their relationships.
 
-Now, let's read in character statements. The character statements stored in the table format can be imported to R using `read.csv` function. Here, I use embedded data set from morphological phylogeny of Sharkey et.al. (2011). This data sets contains 392 characters. It also available as both embedded R data set and a `.csv` file.
+Now, let's read in character statements. The character statements stored in the table format can be imported in R using `read.csv` function. Here, I use embedded data set from morphological phylogeny of Sharkey et.al. (2011). This data sets contains 392 characters. It also available as both embedded R data set and a `.csv` file.
 ```{r}
-# R embedded data set
+data(Sharkey_2011)
 Sharkey_characters<-Sharkey_2011
 
-# csv file
-Sharkey_characters<-read.csv(system.file("data_onto", "Sharkey_2011.csv", 
-      package = "ontoFAST"), header=T,  stringsAsFactors = F, na.strings = "")
+# using csv file
+Sharkey_characters<-read.csv(system.file("data_onto", "Sharkey_2011.csv", package = "ontoFAST"), header=T,  stringsAsFactors = F, na.strings = "")
 ```
-To automatically process the data use `onto_process` function. This function automatically parses synonyms, character statements, and character IDs into  `hao_obo` object. By default, it also performs automatic annotation of character statements with ontology terms.
+To automatically process the data use `onto_process` function. This function parses synonyms, character statements, and character IDs into  `hao_obo` object. By default, it also performs automatic annotation of character statements with ontology terms (`do.annot = TRUE`).
 ```{r}
-hao_obo<-onto_process(hao_obo, Sharkey_characters[,1], do.annot = T)
+hao_obo<-onto_process(hao_obo, Sharkey_characters[,1], do.annot = TRUE)
 ```
 The automatic processing of data is done. Now, you can proceed to the interactive editing of your data. See the **Step 3**.
 
