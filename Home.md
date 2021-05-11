@@ -15,19 +15,27 @@
 
 
 # Installation
-To install and run `ontoFAST` efficiently you need to have [R](https://www.r-project.org/), [RStudio](https://www.rstudio.com/), and [devtools](https://cran.r-project.org/web/packages/devtools/index.html) package installed. As soon as `R` and `RStudio` are installed, you can install `devtools` by executing the following code from within `RStudio`.
-```{r}
-# !!! uncomment to run
-# install.packages("devtools")
-# library("devtools")
-```
-Now, the package `ontoFAST` can be directly installed from the [ontoFAST repository](https://github.com/sergeitarasov/ontoFAST) at GitHub.
+To install and run `ontoFAST` you need to have [R](https://www.r-project.org/) and [RStudio](https://www.rstudio.com/) preinstalled.
 
-```{r, message=FALSE, warning=FALSE}
-# !!! uncomment to run
-# install_github("sergeitarasov/ontoFAST")
- library(ontoFAST)
+## Installing from CRAN
+
+```{r}
+install.packages("ontoFAST")
+install.packages("igraph")
+library("ontoFAST")
 ```
+
+## Installing the development version
+The development version of `ontoFAST` can be directly installed from the [ontoFAST repository](https://github.com/sergeitarasov/ontoFAST) at GitHub
+
+```{r}
+install.packages("devtools")
+library("devtools")
+install_github("sergeitarasov/ontoFAST")
+install.packages("igraph")
+library("ontoFAST")
+```
+
 
 # The workflow
 
@@ -35,7 +43,7 @@ The workflow of `ontoFAST` consists of the following steps:
 
 1. Read in required ontology and character statements:
     + Ontology has to be the `.obo` file format or any R file format (e.g., `.rmd`, `rda`). The ontology `.obo` files can be downloaded from [BioPortal](https://bioportal.bioontology.org/ontologies) or other repositories.
-    + Character statements must be in a table file format. The tables can imported in `R` as `.csv` files. If you have your character matrix in `nexus` or `tnt` format open it in `Mesquite` and copy character statements to e.g., `Excel` spreadsheet, then save the spreadsheet as a `.csv` file. The example of the table file format for character statements is below. So far, `ontoFAST` is designed to annotate character statements only (not character states), therefore including "states" is optional:
+    + Character statements must be in a table file format. The tables can imported in `R` in `.csv` fomat. If you have your character matrix in `nexus` or `tnt` format open it in `Mesquite` and copy character statements to e.g., `Excel` spreadsheet, then save the spreadsheet as a `.csv` file. The example of the table file format for character statements is below. The `ontoFAST` is designed to annotate the statements from one table cell only. So, merge the "character statements" and "states" if you are need both during the annotation.
     
     |   |CHARACTER_STATEMENTS               |STATE_1 |STATE_2                       |
     |:--|:----------------------------------|:-------|:-----------------------------|
@@ -44,7 +52,7 @@ The workflow of `ontoFAST` consists of the following steps:
     |3  |Notch on medial margin of eye      |absent  |present                       |
 
 2. Run automatic annotation of characters with ontology terms using `ontoFAST` functions. This step is optional and can be skipped if not required.
-3. Run `ontoFAST` interactively to make *de novo* character annotations, post-process automatic annotations or edit previous annotations. The interactive mode visualizes the ontology as a network thus providing a convenient way to navigate through it.
+3. Run `ontoFAST` interactively to make *de novo* character annotations, post-process automatic annotations or edit previous annotations. The interactive mode visualizes the ontology as a graph thus providing a convenient way to navigate through it.
 4. As soon as annotations are done you can:
     + visualize annotations using the [sunburst plots](https://bl.ocks.org/kerryrodden/7090426) to demonstrate hierarchical relationships or [Cytoscape](http://www.cytoscape.org/?gclid=Cj0KCQjwprbPBRCHARIsAF_7gDYZQVw7nJyt7jJNkQJZtr9AoMCkzPlWF_X5OMrqtPAA4P-yT4m69l0aAiBTEALw_wcB) to see the network structure.
     + query annotations using the in-built `ontoFAST` functions.
