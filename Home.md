@@ -134,20 +134,24 @@ ontofast$shiny_in <- make_shiny_in(hao_obo)
 runOntoFast(is_a = c("is_a"), part_of = c("BFO:0000050"), shiny_in="shiny_in", file2save = "OntoFAST_shiny_in.RData")
 ```
 
-## The interface
+## The interface and annotations
 
-The interactive interface consists of four panels (Fig. \ref{fig1}). The \textbf{ontology panel} shows an interactive graph where nodes are the ontology classes and edges are usually \textit{part\_of} and \textit{is\_a} relationships. The \textbf{customize panel} on the top of the window allows selecting relationships to display and navigate to a required term by typing a few letters of its name. The \textbf{information panel} shows ID, synonyms, and definition of the term selected in the navigation panel. 
+The interactive interface consists of four panels . The `ontology panel` shows an interactive graph where nodes are the ontology classes and edges are usually `part_of` and `is_a` relationships. The `customize panel` on the top of the window allows selecting relationships to display and navigate to a required term by typing a few letters of its name. The `information panel` shows ID, synonyms, and definition of the term selected in the navigation panel. The leftmost `character panel` shows the character statements. 
 
-The leftmost \textbf{character panel} shows the character statements. There are three ways to annotate them: (1)  if you ran fuzzy matching with \verb|onto_process()| the candidate terms are shown below the "Add" button and can be selected by checking the respective box(es); (2) click on a node in the \textbf{ontology panel}, move the cursor to the \textbf{character panel} and click the respective "Add" button; (3) paste term URI right in the \textbf{character panel}. Every character can be annotated with more than one term.
+There are three ways to annotate characters: 
+1.  if you ran fuzzy matching with `onto_process()`function, the candidate terms are shown below the "Add" button and can be selected by checking the respective box(es). 
+2. click on a node in the `ontology panel^, move the cursor to the `character panel` and click the respective "Add" button.
+3. paste term URI right in the `character panel`. Every character can be annotated with more than one term.
 
 
 By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`. Use "Save file" button of the interactive interface (top right corner) to save data during the session.
 
 
 
-*Here is a quick guide to the interactive mode of the ontoFAST.*
+* The interface of ontoFAST. **A** Ontology panel. **B** Customize panel. **C** Information panel. **D** Character panel. *
 
 ![minipic](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.png)
+
 
 
 # Step 4: visualize and query annotations
