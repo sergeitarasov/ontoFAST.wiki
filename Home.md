@@ -156,9 +156,9 @@ All changes made during the interactive session are immediately saved to `ontofa
 
 
 
-# Step 4: visualize and query annotations
+# Step 4: Visualize and Query Annotations
 
-Having you characters annotated with ontology terms you can proceed to the next step - visualizing and querying your annotations.
+Having the characters annotated, one can proceed to the next step - visualizing and querying the annotations.
 
 ### Sunburst plots
 
@@ -169,7 +169,7 @@ To do this in R, you need to have [sunburstR](https://github.com/timelyportfolio
  library("sunburstR")
 ```
 
-To have an interpretable and clear visualization, I suggest using either `part_of` or `is_a` relationships as they have a tree-like hierarchy. Using both relationships simultaneously can be messy.
+To have an interpretable and clear visualization, I suggest using either `part_of` or `is_a` relationships as they have more or less a tree-like hierarchy. Using both relationships simultaneously can be messy.
 Let's read in HAO ontology and propagate only `part_of` relationships. The ID for the `part_of` relationships in HAO is `"BFO:0000050"`. To use `is_a` relationships, change the argument `propagate_relationships` to `"is_a"`.
 ```{r}
 ontology_partof=get_OBO(system.file("data_onto", "HAO.obo", package = "ontoFAST"),
@@ -178,10 +178,12 @@ ontology_partof=get_OBO(system.file("data_onto", "HAO.obo", package = "ontoFAST"
 Now, I quickly process ontology to incorporate character statements, without using automatic characters annotation. Next, I incorporate the embedded manual annotations stored in `Sharkey_2011_annot` data object as a list `annot_characters` of `ontology_partof` object.
 ```{r}
 ontology_partof<-onto_process(ontology_partof, Sharkey_2011[,1], do.annot = F)
+data(Sharkey_2011_annot)
 ontology_partof$annot_characters<-Sharkey_2011_annot
 ```
 The input for sunburst plot can be created using `paths_sunburst` function.  You may consider excluding some high-level terms to make visualization clearer by specifying `exclude.terms = exclude_terms`.
 ```{r}
+data(exclude_terms)
 tb<-paths_sunburst(ontology_partof, annotations = ontology_partof$annot_characters, 
                    exclude.terms = exlude_terms, sep = "-")
 ```
@@ -189,8 +191,8 @@ The data are now ready for visualization. Use `sunburst` function form `sunburst
 ```{r, include=FALSE}
 sunburst(tb)
 ```
-*The sunburst plot of HAO terms and morphological characters*
-![sunburst plot](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/Sunburst_plot.png)
+*Visualization of characters annotated using ontoFAST for Hymenoptera and Scarabaeinae (dung beetles). **A-B** The network of ontology classes and the linked characters produced using Cytoscape. **(B-D)** The plots show hierarchy of characters and ontological classes, produced using sunburstR package*
+![sunburst plot](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/Fig2.png)
 
 ### Cytoscape.
 Yo may consider using [Cytoscape](http://www.cytoscape.org/?gclid=Cj0KCQjwprbPBRCHARIsAF_7gDYZQVw7nJyt7jJNkQJZtr9AoMCkzPlWF_X5OMrqtPAA4P-yT4m69l0aAiBTEALw_wcB) to get insight into the complex network of ontology terms and characters. To do it, export the annotations into Cytoscape format using `export_cytoscape` function and save the exported object as a csv file.
@@ -202,8 +204,7 @@ ontology<-onto_process(ontology, Sharkey_2011[,1], do.annot = F)
 ontology$annot_characters<-Sharkey_2011_annot
 
 # exporting
-cyto<-export_cytoscape(ontology, annotations = ontology$annot_characters, is_a = c("is_a"),
-  part_of = c("BFO:0000050"))
+cyto<-export_cytoscape(ontology, annotations = ontology$annot_characters, is_a = c("is_a"), part_of = c("BFO:0000050"))
 write.csv(cyto, file="HAO_chars.csv")
 ```
 To import the saved file to Cytoscape open Cytoscape and choose File -> Import -> Network -> "HAO_chars.csv". 
@@ -227,17 +228,22 @@ get_descendants_chars(ontology, annotations = ontology$annot_characters, terms="
 # Step 5: save your data
 The convenient way to save all data is to save the ontology object using native R format `.Rdata`. For example, if you did manual and automatic annotations you can save `shiny_in` object in `.Rdata`. The `Rdata` format will save all information stored in `shiny_in`.
 ```{r}
-save(shiny_in, file="shiny_in.Rdata")
-# to load file in R
-#load(file="shiny_in.Rdata")
+save(ontofast$shiny_in, file="shiny_in.Rdata")
+# to read the file in R
+# shiny_in <- readRDS('shiny_in.Rdata')
 ```
 
-You can also export your annotation and characters in a readable csv table.
+You can also export your annotation and characters in a readable csv table using different ways:
 ```{r}
-# exporting annotations
-annot_csv<-export_annotations(ontology, annotations = ontology$annot_characters, 
-                incl.names = T, sep.head = ", ", sep.tail = NULL, collapse = NULL) 
-head(annot_csv)
+# exporting annotations using export_annotations
+tb<-export_annotations(ontofast$shiny_in, annotations="manual", incl.names=TRUE,collapse="; ")
+tb<-export_annotations(ontofast$shiny_in, annotations="auto", incl.names=TRUE,collapse="; ")
+tb<-export_annotations(ontofast$shiny_in, annotations="auto", incl.names=TRUE,collapse=NULL)
+# write.csv(out, "annotations.csv")
+
+# exporting annotations using list2edges
+out <- list2edges(ontofast$shiny_in$terms_selected_id)
+# write.csv(out, "annotations.csv")
 
 ```
 Tune the format of the table using arguments of `export_annotations` function.
@@ -247,5 +253,5 @@ annot_csv<-export_annotations(ontology, annotations = ontology$annot_characters,
 head(annot_csv)
 
 # save file
-write.csv(annot_csv, file="Annot_csv.csv")
+write.csv(annot_csv, file="annot_csv.csv")
 ```
