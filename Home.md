@@ -125,7 +125,7 @@ The manual processing is done, proceed to the **Step 3** for running the interac
 
 # Step 3: Running ontoFAST Interactively
 
-First, we to create a new environment to store a variable that will serve as an input and output for the interactive mode; the new environment should be called `ontofast` (other names will not work), it enables global usage of the input variable for the functions operating during the interactive session. `ontoFAST` will not be working correctly without creating this new environment; it is recommended to set the empty enviroment as a parent for the created environment (see [here](http://adv-r.had.co.nz/Environments.html)).  Next,  use the function `make_shiny_in()` to create an object in the `ontofast` environment, let's call it `shiny_in`. Note, the name of this variable is taken as an argument `shiny_in="shiny_in"` by the function `runOntoFast()`to launch the interactive session. Executing the `runOntoFast()` line strat the interactive session. It may take a few seconds until all characters are loaded. All changes made during the interactive session are immediately saved to `ontofast$shiny_in` object.
+First, we to create a new environment to store a variable that will serve as an input and output for the interactive mode; the new environment should be called `ontofast` (other names will not work), it enables global usage of the input variable for the functions operating during the interactive session. `ontoFAST` will not be working correctly without creating this new environment; it is recommended to set the empty enviroment as a parent for the created environment (see [here](http://adv-r.had.co.nz/Environments.html)).  Next,  use the function `make_shiny_in()` to create an object in the `ontofast` environment, let's call it `shiny_in`. Note, the name of this variable is taken as an argument `shiny_in="shiny_in"` by the function `runOntoFast()`to launch the interactive session. Executing the `runOntoFast()` line strat the interactive session. It may take a few seconds until all characters are loaded. 
 
 
 ```{r}
@@ -139,22 +139,25 @@ runOntoFast(is_a = c("is_a"), part_of = c("BFO:0000050"), shiny_in="shiny_in", f
 The interactive interface consists of four panels . The `ontology panel` shows an interactive graph where nodes are the ontology classes and edges are usually `part_of` and `is_a` relationships. The `customize panel` on the top of the window allows selecting relationships to display and navigate to a required term by typing a few letters of its name. The `information panel` shows ID, synonyms, and definition of the term selected in the navigation panel. The leftmost `character panel` shows the character statements. 
 
 There are three ways to annotate characters: 
-1.  if you ran fuzzy matching with `onto_process()`function, the candidate terms are shown below the "Add" button and can be selected by checking the respective box(es). 
-2. click on a node in the `ontology panel^, move the cursor to the `character panel` and click the respective "Add" button.
+1.  if you ran fuzzy matching with `onto_process()` function, the candidate terms are shown below the "Add" button and can be selected by checking the respective box(es). 
+2. click on a node in the `ontology panel`, move the cursor to the `character panel` and click the respective "Add" button.
 3. paste term URI right in the `character panel`. Every character can be annotated with more than one term.
 
 
 By default `ontoFAST` displays all the characters in the data set. Using argument `nchar=N` you my restrict the visualization to `N` characters. You may also use ontoFAST as an ontology browser without loading characters by specifying `show.chars=FALSE`. Use "Save file" button of the interactive interface (top right corner) to save data during the session.
 
+All changes made during the interactive session are immediately saved to `ontofast$shiny_in` object. The annotations are stored as lists in `ontofast$shiny_in$terms_selected` and `ontofast$shiny_in$terms_selected_id`
 
 
-* The interface of ontoFAST. **A** Ontology panel. **B** Customize panel. **C** Information panel. **D** Character panel. *
+
+*The interface of ontoFAST. **(A)** Ontology panel. **(B)** Customize panel. **(C)** Information panel. **(D)** Character panel.*
 
 ![minipic](https://github.com/sergeitarasov/ontoFAST/blob/master/onto_wiki/ontoFAST_interactive.png)
 
 
 
 # Step 4: visualize and query annotations
+
 Having you characters annotated with ontology terms you can proceed to the next step - visualizing and querying your annotations.
 
 ### Sunburst plots
